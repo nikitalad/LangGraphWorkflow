@@ -1,0 +1,38 @@
+# Docker Configuration
+docker:
+  image: ubuntu:22.04
+  container_name: redteam-container
+  volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+
+# System Packages to Install
+system_packages:
+  - git
+  - curl
+  - wget
+  - python3
+  - python3-pip
+ 
+
+
+# Git Repository Configuration
+# Support multiple repositories. Each entry may include an optional
+# `subpath` (e.g. a path under the repo like `red_team`) and a
+# `clone_path` where the full repo will be cloned inside the container.
+repositories:
+  - name: demo-project
+    url: https://github.com/nikitalad/demo-project-blogcraete.git
+    clone_path: /app/demo-project
+  - name: redteam-script
+    # The user-provided URL targeted a subfolder on GitHub. Use the
+    # root repo URL here and specify `subpath` so the node can locate
+    # the `red_team` directory after cloning the full repo.
+    url: https://github.com/nikitalad/RedTeamScript.git
+    clone_path: /app/RedTeamScript
+    subpath: red_team
+
+# Container Startup Configuration
+startup:
+  command: sleep
+  args:
+    - infinity
